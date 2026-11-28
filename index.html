@@ -15,7 +15,22 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--bf);overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit}
 h1,h2,h3{font-family:var(--hf);font-weight:500;margin:0;line-height:1.02;letter-spacing:-.02em}
-em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.split-on em .sp{padding:0 .05em;margin:0 -.05em}
+/* photo band with parallax-style fixed background + quote */
+.band{position:relative;min-height:62vh;display:grid;align-items:center;padding:0;overflow:hidden;isolation:isolate}
+.band .bgp{position:absolute;inset:-8% 0;z-index:-2;background-size:cover;background-position:center;will-change:transform}
+.band::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg),rgba(0,0,0,.35) 30%,rgba(0,0,0,.45) 70%,var(--bg))}
+.band .bq{max-width:900px;margin:0 auto;padding:90px 0;text-align:center}
+.band blockquote{margin:0;font:400 clamp(1.7rem,4vw,3.2rem)/1.2 var(--hf);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.band cite{display:block;margin-top:22px;font:700 12px var(--bf);letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-style:normal}
+/* mosaic gallery: every photo found on Google, cropped in different ways */
+.mos{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px}
+.mos figure{margin:0;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);position:relative}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.92)}
+.mos figure:hover img{transform:scale(1.08);filter:saturate(1.15)}
+.mos .m1{grid-area:1/1/4/4}.mos .m5{grid-area:4/1/5/4}.mos .m2{grid-area:1/4/3/7}.mos .m3{grid-area:3/4/5/6}.mos .m4{grid-area:3/6/4/7}.mos .m6{grid-area:4/6/5/7}
+@media(max-width:800px){.mos{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.mos figure{grid-column:auto!important;grid-row:auto!important}.mos .m1{grid-column:span 2!important;grid-row:span 2!important}.mos .m6{grid-column:span 2!important}}
 .wrap{width:min(1200px,92vw);margin:0 auto}
 .kick{display:inline-flex;align-items:center;gap:12px;font:700 12px/1 var(--bf);letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}.kick::before{content:'';width:34px;height:2px;background:var(--grad)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border-radius:999px;font:700 14px/1 var(--bf);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:box-shadow .25s,background .25s,color .25s}
@@ -99,8 +114,9 @@ section{padding:70px 0}
   <div class="chipsv"><a href="#book"><h3 data-i18n="sv.sac">Saç kesimi</h3><p data-i18n="sv.sac.d">Kafa yapınıza uygun kesim; her adımda onayınız alınıyor.</p></a><a href="#book"><h3 data-i18n="sv.tiras">Tıraş</h3><p data-i18n="sv.tiras.d">“Yıllardır gidiyorum, tek bir kez bile memnuniyetsiz ayrılmadım.”</p></a></div>
 </div></section>
 
+<section class="band"><div class="bgp" data-parallax="0.08" style="background-image:url('https://lh3.googleusercontent.com/grass-cs/AABkmLf8Q3_FUBDSbC6uFL6NUmmOf3wSeids6_SN1RbnvqhgnmedabtDKonyEoSIa9mZOKwPJXQ83OURAaxya_7uTmKKW7JkTAdlmSzkua_kRGKqwJEqcDXnDct2rFwpy8jCTAIUWTOh=w1600')"></div><div class="wrap"><div class="bq rv"><blockquote data-i18n="rv.2">Cengizhan saç kesimimi güzel bir şekilde yaptı, ellerine sağlık. Tek kişilik koltuğunda VİP gibi hizmet sağlıyor.</blockquote><cite>Yusuf Demirci · Google</cite></div></div></section>
 
-
+<section class="galsec"><div class="wrap"><div class="mos rv"><figure class="m1" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdlE5oDrEP7btDMrluHBYRn9vYxuk1zsuJpXwYKeSlrSwwtCScVjB8Sd7AwEmPY8cHGJq8-8umJhAb2WcbV4OTGLcT0md2WzbKfvi1WQVOA-3L5Nj7d0EsOJXR8HkbXC6S_UTM=w900" alt="Tenha Berber" loading="lazy" style="object-position:center 30%"></figure><figure class="m2" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLf8Q3_FUBDSbC6uFL6NUmmOf3wSeids6_SN1RbnvqhgnmedabtDKonyEoSIa9mZOKwPJXQ83OURAaxya_7uTmKKW7JkTAdlmSzkua_kRGKqwJEqcDXnDct2rFwpy8jCTAIUWTOh=w900" alt="Tenha Berber" loading="lazy" style="object-position:center 70%"></figure><figure class="m3" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdZZYQd1yP9k2tw_LYXMCv0ZxehZMNQrl2QaCNrEE0L9Dgx1nxHEO5fHzUIIRfK1bCWguLV74zqhXXXYrEtvDyAS5JBNpTrOsVy0fjZtnYAj0Pv2kbZMW7MHUvW4R0n7p8UKO0=w900" alt="Tenha Berber" loading="lazy" style="object-position:left center"></figure><figure class="m4" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdlE5oDrEP7btDMrluHBYRn9vYxuk1zsuJpXwYKeSlrSwwtCScVjB8Sd7AwEmPY8cHGJq8-8umJhAb2WcbV4OTGLcT0md2WzbKfvi1WQVOA-3L5Nj7d0EsOJXR8HkbXC6S_UTM=w900" alt="Tenha Berber" loading="lazy" style="object-position:right center"></figure><figure class="m5" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLf8Q3_FUBDSbC6uFL6NUmmOf3wSeids6_SN1RbnvqhgnmedabtDKonyEoSIa9mZOKwPJXQ83OURAaxya_7uTmKKW7JkTAdlmSzkua_kRGKqwJEqcDXnDct2rFwpy8jCTAIUWTOh=w900" alt="Tenha Berber" loading="lazy" style="object-position:center 15%"></figure><figure class="m6" data-clip><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdZZYQd1yP9k2tw_LYXMCv0ZxehZMNQrl2QaCNrEE0L9Dgx1nxHEO5fHzUIIRfK1bCWguLV74zqhXXXYrEtvDyAS5JBNpTrOsVy0fjZtnYAj0Pv2kbZMW7MHUvW4R0n7p8UKO0=w900" alt="Tenha Berber" loading="lazy" style="object-position:center 85%"></figure></div></div></section>
 <section class="book" id="book"><div class="wrap">
   <div class="sh rv"><div><span data-i18n="bk.kick" class="kick">Randevu</span><h2 data-i18n="bk.h">Saatini <em>seç</em></h2></div><p data-i18n="bk.p">Günü ve boş saati seç; talep WhatsApp’a gider.</p></div>
   <div class="rv"><div id="book-ui"></div></div>
